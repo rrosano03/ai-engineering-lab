@@ -1,0 +1,5 @@
+prompt,tokens_instrucao,tokens_dados,tokens_total_entrada
+P0_sem_tecnica,15,4580,4595
+P1_chain_of_thought,430,4580,5010
+P2_few_shot,524,4580,5104
+P3_combinado_cot_fewshot_autocritica,982,4580,5562

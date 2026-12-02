@@ -1,0 +1,69 @@
+{
+  "P1": {
+    "media_mensal_verao": 238.3,
+    "media_mensal_demais": 60.8,
+    "multiplo_verao": 3.92,
+    "pct_unidades_no_verao": 56.7,
+    "pct_AC_norte_nordeste": 56.8,
+    "pct_total_norte_nordeste": 35.0
+  },
+  "P2": {
+    "pct_unidades_jun_ago": 63.0,
+    "pct_unidades_sul": 67.4,
+    "pct_lojas_sul": 13.3
+  },
+  "P3": {
+    "var_CWB01_pct": -25.6,
+    "var_POA01_pct": 11.9,
+    "var_media_demais_lojas_pct": 7.6,
+    "unica_loja_com_queda_relevante": true
+  },
+  "P4": {
+    "pix_jan": 15.9,
+    "pix_dez": 42.6,
+    "credito_jan": 54.5,
+    "credito_dez": 35.1
+  },
+  "P5": {
+    "Smartphone": {
+      "multiplo_unidades_nov": 2.72,
+      "queda_preco_medio_nov_pct": -21.8
+    },
+    "TV": {
+      "multiplo_unidades_nov": 3.17,
+      "queda_preco_medio_nov_pct": -20.2
+    },
+    "receita_nov_vs_media_jan_out_pct": 66.0
+  },
+  "P6": {
+    "media_jan_fev": 198.0,
+    "media_mar_dez": 87.3,
+    "multiplo": 2.27
+  },
+  "P7": {
+    "receita_total_mil": {
+      "Centro-Oeste": 4368.0,
+      "Nordeste": 5502.0,
+      "Norte": 3539.0,
+      "Sudeste": 8095.0,
+      "Sul": 3439.0
+    },
+    "lojas": {
+      "Centro-Oeste": 2,
+      "Nordeste": 3,
+      "Norte": 2,
+      "Sudeste": 6,
+      "Sul": 2
+    },
+    "receita_por_loja_mil": {
+      "Centro-Oeste": 2184.0,
+      "Nordeste": 1834.0,
+      "Norte": 1770.0,
+      "Sudeste": 1349.0,
+      "Sul": 1719.0
+    },
+    "lider_total": "Sudeste",
+    "lider_por_loja": "Centro-Oeste",
+    "ultimo_por_loja": "Sudeste"
+  }
+}

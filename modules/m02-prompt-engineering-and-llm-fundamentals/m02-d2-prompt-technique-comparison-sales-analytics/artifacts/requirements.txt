@@ -1,0 +1,9 @@
+# Third-party packages imported by scripts/*.py (added for this portfolio; the submission listed them only in prose).
+# Versions below are the ones actually tested on 2 Dec 2026 with Python 3.12.13 (macOS, arm64).
+# The submission did not record the versions it used; its report asks for Python 3.11+.
+# tabulate is not imported directly: pandas.DataFrame.to_markdown() needs it (scripts/montar_pacote_llm.py).
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.0.2
+tabulate==0.10.0
+tiktoken==0.14.0

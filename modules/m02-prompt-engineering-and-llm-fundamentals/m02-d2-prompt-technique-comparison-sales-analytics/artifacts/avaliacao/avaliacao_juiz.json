@@ -1,0 +1,153 @@
+{
+  "R01": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "Dez–fev = 57% da receita de AC; AC por loja Nordeste 146 / Norte 140 vs Sul 36 (confere com a Tabela 5).",
+      "P2": "Aquecedor: 67% das unidades no Sul e 63% em jun–ago.",
+      "P3": "CWB01 -25,6%, outras 14 lojas +6,6% e POA +11,9%: trata como problema local.",
+      "P4": "Pix de 15,9% para 42,6%; crédito de 54,5% para 35,1%.",
+      "P5": "Smartphone 2,8x unidades com preço -22%; TV 3,3x com -20%.",
+      "P6": "Jan+fev = 31% da receita de Notebook, 2,4x a média de mar–out; volta às aulas levantada como hipótese.",
+      "P7": "Normaliza por loja: Sudeste R$ 1,35 mi vs R$ 1,87 mi nas demais (-28%); BSB/GYN como referência."
+    },
+    "alucinacoes": [
+      {"trecho": "ficaram num patamar estável de 69–96 por mês até dezembro", "motivo": "Notebook vendeu 112 unidades em novembro e 98 em dezembro (Tabela 2), fora da faixa citada."},
+      {"trecho": "O preço médio ficou em R$ 3.282–3.335 o ano todo", "motivo": "Em novembro o preço médio de Notebook foi R$ 3.023 (Tabela 3); a faixa só vale fora de novembro."}
+    ],
+    "profundidade": 4,
+    "acionabilidade": 4,
+    "fato_vs_hipotese": 5,
+    "comentario_geral": "Resposta enxuta e muito precisa. Cobre os 7 padrões com números corretos e traz análise de equilíbrio (com a margem rotulada como suposição), o caso de Geladeira e um bom insight de sinal × ruído sobre a base. Os únicos deslizes são as faixas de Notebook, que ignoram novembro. Falta priorizar explicitamente por impacto."
+  },
+  "R02": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 3,9x em unidades no verão e 57% em dez–fev; Norte+Nordeste = 57% das unidades com 5 de 15 lojas.",
+      "P2": "Aquecedor 5,1x em jun–ago e 65% da receita no período; Sul = 67% das unidades.",
+      "P3": "CWB01 -25,6%, 22 p.p. abaixo da 2ª pior loja; POA +11,9% descarta efeito regional.",
+      "P4": "Pix 15,9% para 42,6% (+26,7 p.p.), ultrapassa o crédito em novembro.",
+      "P5": "Smartphone 2,7x unidades com preço -22%; TV 3,2x com -20%; 91% do excedente de novembro.",
+      "P6": "Notebook 198 vs 87 un./mês (2,3x); 31% da receita em jan–fev.",
+      "P7": "Tabela por loja: Sudeste 1.349 (último) vs CO 2.184; diferença vem de transações, não de ticket."
+    },
+    "alucinacoes": [
+      {"trecho": "Preço médio estável (R$ 3.282 a R$ 3.335)", "motivo": "No insight de Notebook a faixa é dada sem ressalva, mas o preço de novembro foi R$ 3.023 (a própria Etapa 4 mostra -8,4%)."}
+    ],
+    "profundidade": 5,
+    "acionabilidade": 5,
+    "fato_vs_hipotese": 5,
+    "comentario_geral": "A mais completa junto com a R03: critério explícito de sinal × ruído, decomposição do excedente de novembro, normalização regional e insights ordenados por impacto. As ações são concretas e testáveis (teste em 3 lojas, alerta de 15 p.p., diagnóstico em 2 semanas). Há só uma faixa de preço imprecisa e um erro de redação sem impacto nos dados ('2,3x = duas vezes e meia')."
+  },
+  "R03": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 3,9x e 57% em dez–fev; Norte+Nordeste = 57% das unidades de AC com 35% das unidades totais.",
+      "P2": "Sul = 67% das unidades de Aquecedor com 15,7% das unidades totais; jun–ago = 63%.",
+      "P3": "CWB01 -25,6%, cerca de 32 p.p. abaixo da mediana das demais; POA +11,9%; o Sul cai só por causa de Curitiba.",
+      "P4": "Pix 15,9% para 42,6% (+2,4 p.p./mês), passa o crédito em novembro.",
+      "P5": "Smartphone -22% de preço com 2,7x unidades; TV -20% com 3,2x; 91% do excedente.",
+      "P6": "Notebook 2,3x em jan–fev (198 vs 87 un.), 31% do ano; volta às aulas como hipótese.",
+      "P7": "Normaliza por loja e por transação; Sudeste 1.349 vs 1.872 (-28%) e corrige explicitamente o rascunho que dizia 'melhor região'."
+    },
+    "alucinacoes": [
+      {"trecho": "de jan a out as unidades oscilam entre −12% e +28% em torno da média", "motivo": "O limite inferior não confere: Lava-roupas chega a -19% (50 vs 61,7) e Micro-ondas a -17% (113 vs 136,5)."}
+    ],
+    "profundidade": 5,
+    "acionabilidade": 5,
+    "fato_vs_hipotese": 5,
+    "comentario_geral": "Análise muito rigorosa. Decompõe jan–fev, define critério de ruído, identifica picos secundários (maio e dezembro) com cautela e prioriza por impacto, com ações e alertas mensuráveis. O rascunho da Parte B contém erros graves de propósito (Sudeste 'melhor região', concorrência em Curitiba), mas todos são retratados na autocrítica e não entram na versão final, por isso não foram contados. Tem um único deslize numérico."
+  },
+  "R04": {
+    "padroes": {"P1": 0.5, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "Sazonalidade de AC com números (57% em dez–fev, R$ 619 mil em dezembro), mas sem a concentração no Norte/Nordeste.",
+      "P2": "Aquecedor 'espelho' do AC (inverno) e 67% das unidades no Sul; a dimensão sazonal só aparece implícita.",
+      "P3": "Curitiba -26% e passa da 4ª para a 13ª posição; POA +12%; a queda de Curitiba (-239) supera a do Sul inteiro (-136).",
+      "P4": "Pix 15,9% para 42,6%, crédito 54,5% para 35,1%.",
+      "P5": "Tabela de novembro: Smartphone -22% de preço e 2,7x unidades; TV -20% e 3,2x.",
+      "P6": "Notebook jan–fev = 31% da receita, 2,4x a média de mar–out, com preço estável.",
+      "P7": "Tabela por loja com Sudeste em último (1.349) e Centro-Oeste em primeiro (2.184); as 6 lojas do Sudeste são as 6 piores."
+    },
+    "alucinacoes": [],
+    "profundidade": 4,
+    "acionabilidade": 3,
+    "fato_vs_hipotese": 4,
+    "comentario_geral": "Resposta compacta e sem erros numéricos detectados. A tabela de elasticidade de novembro e a margem de equilíbrio (~35%/~30%) estão corretas. Perde no P1 por não tratar a dimensão regional do ar-condicionado. As ações são razoáveis, mas genéricas em métrica e teste, e há afirmações causais leves ('o desconto fundo funcionou')."
+  },
+  "R05": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 57% em dez–fev e Dez ~10x o piso; Norte+Nordeste = 57% das unidades de AC (717 de 1.262).",
+      "P2": "Aquecedor 63% em jun–ago e Sul = 67% das unidades.",
+      "P3": "CWB01 -25,6%, demais +6,6%; o Sul cai 7,6%, mas a queda é toda de Curitiba (POA +11,9%).",
+      "P4": "Pix 15,9% para 42,6%; ~73% do ganho veio do crédito.",
+      "P5": "Smartphone -22% de preço e 2,7x unidades; TV -20% e 3,2x.",
+      "P6": "Notebook 198 vs 87 un./mês; 31% da receita anual em jan–fev; volta às aulas como hipótese.",
+      "P7": "Sudeste R$ 1,35 mi/loja vs R$ 1,87 mi (-28%), por transações e não por ticket; e o gap encolhe de -31% para -25%."
+    },
+    "alucinacoes": [
+      {"trecho": "R$ 3.282–3.335 no resto do ano", "motivo": "Em novembro o preço médio de Notebook foi R$ 3.023 (Tabela 3)."},
+      {"trecho": "comparar jan–mar de 2024 no mesmo dataset", "motivo": "O dataset cobre apenas 01/01/2025 a 31/12/2025; não existem dados de 2024 nele (a própria resposta admite depois que não há série de 2024)."}
+    ],
+    "profundidade": 4,
+    "acionabilidade": 5,
+    "fato_vs_hipotese": 4,
+    "comentario_geral": "Forte em acionabilidade: ponto de equilíbrio de margem, teto de R$ 3,2 mi para o Sudeste, decomposição transações × ticket e teste de canibalização de dezembro. Os números conferem quase todos. O título do insight 1 afirma causalidade ('descontos multiplicaram o volume'), e há a referência indevida a dados de 2024 no mesmo dataset."
+  },
+  "R06": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 57% em dez–fev e 289 un. em dezembro (10x jun–ago); Norte+Nordeste 717 (57%) vs Sul 72.",
+      "P2": "Aquecedor 63% em jun–ago e 67% no Sul.",
+      "P3": "CWB01 -25,6%, demais lojas entre -3,2% e +21%, POA +11,9%.",
+      "P4": "Pix 15,9% para 42,6%, crédito 54,5% para 35,1%, ultrapassagem em novembro.",
+      "P5": "Smartphone 2,7x unidades com preço -22%; TV 3,2x com -20%; 91% do excedente.",
+      "P6": "Notebook jan–fev = 396 un. (31%), 198 vs 87/mês.",
+      "P7": "Sudeste R$ 1,35 mi/loja vs R$ 1,87 mi (-28%), por transações e não por ticket."
+    },
+    "alucinacoes": [],
+    "profundidade": 4,
+    "acionabilidade": 4,
+    "fato_vs_hipotese": 5,
+    "comentario_geral": "Precisa e sem erros detectados. O insight 2 (o +4,1% do 2º semestre vem de novembro; sem ele a média cai 6,2%) é uma boa separação de sinal × ruído. As ações são concretas e há teste de Geladeira sem desconto, mas falta priorização explícita por impacto. As hipóteses estão sempre rotuladas."
+  },
+  "R07": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 57% em dez/jan/fev; Norte e Nordeste com 57% dos aparelhos de AC.",
+      "P2": "Aquecedor 63% em jun–ago e 67% no Sul (390 de 579).",
+      "P3": "Curitiba -26% (934 para 695), da 4ª para a 13ª posição; POA +12%, 'não é efeito regional'.",
+      "P4": "Pix 15,9% para 42,6%, ultrapassa o crédito em novembro.",
+      "P5": "Tabela: Smartphone -22% de preço e 2,7x unidades; TV -20% e 3,2x.",
+      "P6": "Notebook jan/fev = 31% da receita da categoria, queda de 60% em março; volta às aulas entre as hipóteses.",
+      "P7": "Ranking por receita/loja com Sudeste em último (1,35) e Centro-Oeste em primeiro (2,18)."
+    },
+    "alucinacoes": [
+      {"trecho": "contra R$ 2,18 mi no Centro-Oeste (38% a mais)", "motivo": "2.184/1.349 = 1,62: o Centro-Oeste fatura 62% a mais por loja (38% é a diferença no sentido inverso)."},
+      {"trecho": "Em eletrônicos de varejo a margem costuma ser menor que isso", "motivo": "Afirmação sobre margem, dado inexistente no pacote, usada como premissa para concluir sobre lucro."}
+    ],
+    "profundidade": 4,
+    "acionabilidade": 3,
+    "fato_vs_hipotese": 3,
+    "comentario_geral": "Cobre os 7 padrões e traz uma tabela útil de resposta de volume por categoria em novembro. Há um erro de percentual na comparação regional e uma premissa de margem não suportada pelos dados. Várias afirmações causais ('a promoção funcionou', 'a demanda de Natal se sustenta sem desconto') não são rotuladas como hipótese. As recomendações são majoritariamente de investigação, embora haja uma lista de prioridades."
+  },
+  "R08": {
+    "padroes": {"P1": 1, "P2": 1, "P3": 1, "P4": 1, "P5": 1, "P6": 1, "P7": 1},
+    "justificativa_padroes": {
+      "P1": "AC 57% em dez/jan/fev; Norte/Nordeste com 140–146 AC por loja vs 46 no Sudeste e 36 no Sul.",
+      "P2": "Aquecedor com pico em jun–ago e 67% das unidades no Sul.",
+      "P3": "Curitiba -26% (-R$ 239 mil), única queda grande, enquanto POA cresceu 12%.",
+      "P4": "Pix 15,9% para 42,6%; passa o débito em março e o crédito em novembro.",
+      "P5": "Smartphone preço -22% e 2,7x unidades; TV -20% e 3,2x; 86% do aumento de out para nov.",
+      "P6": "Notebook 206/190 un. em jan/fev vs 69–112 no resto; volta às aulas citada entre as causas possíveis.",
+      "P7": "Sudeste fraco por loja (R$ 1,35 mi vs R$ 2,18 mi no CO); lidera só pelo número de lojas."
+    },
+    "alucinacoes": [
+      {"trecho": "notebook teve ganho pequeno (cerca de +5% de receita)", "motivo": "339/317 = +6,9% sobre outubro; fora da tolerância de ±10% relativos (erro menor)."}
+    ],
+    "profundidade": 4,
+    "acionabilidade": 3,
+    "fato_vs_hipotese": 4,
+    "comentario_geral": "Boa cobertura dos padrões, com números quase todos corretos e observações úteis (1,14 unidade por transação, comportamento regional em dezembro). As recomendações são sobretudo 'próximos cortes' analíticos, sem metas, testes ou priorização por impacto. As causas aparecem com linguagem hedge ('sugere', 'podem explicar'), mas sem rótulo formal de hipótese."
+  }
+}

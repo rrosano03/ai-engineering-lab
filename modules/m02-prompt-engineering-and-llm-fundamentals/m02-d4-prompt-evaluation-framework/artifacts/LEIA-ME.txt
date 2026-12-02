@@ -1,0 +1,15 @@
+Framework de Avaliação de Prompts — Classificador de Leads
+
+Arquivos:
+- casos.json         10 casos de teste (mensagem, categoria, gabarito) e o prompt v1
+- prompt_v2.txt      texto completo do prompt v2
+- resultados_v1.py   respostas das 30 execuções da v1
+- resultados_v2.py   respostas das 30 execuções da v2
+- avaliar.py         script que calcula as métricas M1 a M5
+- metricas_v1.json   métricas calculadas da v1
+- metricas_v2.json   métricas calculadas da v2
+
+Para reproduzir as métricas (Python 3, sem dependências externas):
+  cd arquivos_avaliacao
+  python3 avaliar.py v1
+  python3 avaliar.py v2

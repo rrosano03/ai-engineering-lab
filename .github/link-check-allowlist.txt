@@ -1,0 +1,6 @@
+# Intentional template placeholders: these links point to files or folders that only exist
+# once a template is copied into a real project, so they are expected to be broken here.
+docs/templates/link-card.md	../../../docs/evidence-levels.md
+docs/templates/module-readme.md	mNN-dK-<project-slug>/
+docs/templates/module-readme.md	mNN-capstone-<project-slug>/
+docs/templates/project-readme.md	../../../docs/evidence-levels.md

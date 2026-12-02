@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  LC_ALL: C.UTF-8
+
+jobs:
+  docs:
+    name: Documentation link check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Check relative Markdown links and anchors (offline)
+        run: python .github/scripts/check_links.py --self ai-engineering-lab
+
+  reproduce-m2d4:
+    name: Reproduce M2D4 metrics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Recompute v1 metrics
+        working-directory: modules/m02-prompt-engineering-and-llm-fundamentals/m02-d4-prompt-evaluation-framework/artifacts
+        run: python avaliar.py v1
+
+      - name: Recompute v2 metrics
+        working-directory: modules/m02-prompt-engineering-and-llm-fundamentals/m02-d4-prompt-evaluation-framework/artifacts
+        run: python avaliar.py v2
+
+      - name: Assert the recomputed files are byte-identical to the committed ones
+        run: |
+          status="$(git status --porcelain --untracked-files=all)"
+          if [ -n "$status" ]; then
+            echo "Working tree changed after the reproduction:"
+            echo "$status"
+            exit 1
+          fi
+          git diff --exit-code
+
+  reproduce-m2d2:
+    name: Reproduce M2D2 dataset and metrics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modules/m02-prompt-engineering-and-llm-fundamentals/m02-d2-prompt-technique-comparison-sales-analytics/artifacts
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt -c "$GITHUB_WORKSPACE/.github/ci/m2d2-constraints.txt"
+
+      - name: Generate the dataset
+        run: python scripts/gerar_dataset.py
+
+      - name: Build the LLM data pack
+        run: python scripts/montar_pacote_llm.py
+
+      - name: Verify the answer key
+        run: python scripts/verificar_gabarito.py
+
+      - name: Assemble the final prompts
+        run: python scripts/montar_prompts_finais.py
+
+      - name: Draw the dataset charts
+        run: python scripts/graficos_dataset.py
+
+      - name: Analyze the stored results
+        working-directory: modules/m02-prompt-engineering-and-llm-fundamentals/m02-d2-prompt-technique-comparison-sales-analytics/artifacts/scripts
+        run: python analisar_resultados.py
+
+      - name: Assert data files are byte-identical (charts excluded)
+        working-directory: ${{ github.workspace }}
+        run: |
+          git diff --exit-code -- . ':(exclude)*.png'
+          status="$(git status --porcelain --untracked-files=all)"
+          unexpected="$(printf '%s\n' "$status" | grep -v -E '^ M .*\.png$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected changes (only modified .png charts are allowed):"
+            echo "$unexpected"
+            exit 1
+          fi
+
+      - name: List charts whose bytes differ (informational)
+        working-directory: ${{ github.workspace }}
+        run: |
+          echo "Charts with different bytes (expected: chart rendering depends on installed fonts; not compared):"
+          git diff --name-only -- '*.png'

@@ -6,7 +6,7 @@ An AI adoption assessment for the customer support of a fictional e-commerce com
 
 | Project facts | |
 |---|---|
-| Course | Module 1, Capstone — AI Solution Assessment |
+| Program | Module 1, Capstone — AI Solution Assessment |
 | Scenario | Fictional scenario ("Casa Vértice"). Company figures are assumptions; model tests and API prices are real |
 | How it was run | Web interface (manual runs in consumer chat apps, 17 Nov 2026) |
 | Evidence level | E2 ([definitions](../../../docs/evidence-levels.md)) |

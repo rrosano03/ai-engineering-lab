@@ -4,7 +4,7 @@ A design specification for a four-prompt pipeline that turns a raw B2B lead into
 
 | Project facts | |
 |---|---|
-| Course | Module 2, Discipline 3 — Prompt Engineering and LLM Fundamentals |
+| Program | Module 2, Course 3 — Prompt Engineering and LLM Fundamentals |
 | Scenario | Fictional scenario: invented leads for a seller of AI customer-service automation to small and medium businesses |
 | Work type | Design specification |
 | How it was run | Not run |
@@ -83,7 +83,7 @@ All stages read from and write to a single state object, `lead_context`. Each st
 
 ## Results
 
-No model was run, so there are no measured results. The specification includes four illustrative walkthroughs with fictional leads (pp. 30–33). They show the intended behaviour of the design and are not model outputs.
+No model was run, so there are no measured results. The specification includes four illustrative walkthroughs with fictional leads (pp. 30–33). They show the intended behavior of the design and are not model outputs.
 
 | Lead | Temperature | Score | Route | Path illustrated |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ No model was run, so there are no measured results. The specification includes f
 
 The rubric sums for all four leads were recomputed from the per-criterion points on pp. 31–33, and all four match.
 
-**Reviewer note (post-hoc).** The per-call timeouts (15 + 20 + 15 + 20 s) add up to 70 s for a single attempt per stage. The document says they keep the pipeline "below ~60 s in the worst case with fallback" (p. 25). The 90 s per-lead budget on the same page is the effective limit. For Lead D, routing uses the original "hot" temperature, before the downgrade, to trigger REVISAO (p. 33).
+**Author's note (post-hoc).** The per-call timeouts (15 + 20 + 15 + 20 s) add up to 70 s for a single attempt per stage. The document says they keep the pipeline "below ~60 s in the worst case with fallback" (p. 25). The 90 s per-lead budget on the same page is the effective limit. For Lead D, routing uses the original "hot" temperature, before the downgrade, to trigger REVISAO (p. 33).
 
 ## How to reproduce
 
@@ -103,7 +103,7 @@ There is nothing to run. The specification contains prompts, schemas and pseudoc
 ## Limitations
 
 - The document states these limitations (p. 36): qualification relies only on what the lead wrote, so size and role are often unknown. Rule fallbacks are safe but shallow, and quality drops noticeably above a 5% fallback rate. The examples are fictional, and the rubric weights and targets are starting points to validate with real data.
-- Risks named in the document (pp. 35–36) include miscalibrated rubric weights, sellers ignoring the score, personal data sent to an LLM provider, and silent changes in model behaviour.
+- Risks named in the document (pp. 35–36) include miscalibrated rubric weights, sellers ignoring the score, personal data sent to an LLM provider, and silent changes in model behavior.
 - No latency, cost or accuracy figure in this document is measured. The cost ceiling is left undefined (p. 34).
 
 ## Not implemented

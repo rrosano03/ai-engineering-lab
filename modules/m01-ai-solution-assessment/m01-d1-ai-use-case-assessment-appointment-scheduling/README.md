@@ -4,7 +4,7 @@ An after-the-fact assessment of a real client project: an LLM assistant that boo
 
 | Project facts | |
 |---|---|
-| Course | Module 1, Discipline 1 — AI Solution Assessment |
+| Program | Module 1, Course 1 — AI Solution Assessment |
 | Scenario | Real client case, **anonymized**. The client, the implementer, the systems used and the commercial terms are not disclosed |
 | Work type | Use-case assessment of a system that was already built |
 | How it was run | The assistant runs in the client's operation, **as reported by the client**. This document includes no logs, metrics or code |
@@ -37,7 +37,7 @@ Typical messages: "Is there a slot for a blow-dry on Saturday morning?", "I want
 
 **Chosen design: the LLM integrated with the calendar.** The other two options were rejected for these reasons:
 - The menu drives away customers who write the way they speak, and it cannot handle combined requests.
-- The classifier needs labelled history the salon does not have, and it would still not extract the service, date and staff member.
+- The classifier needs labeled history the salon does not have, and it would still not extract the service, date and staff member.
 
 **Deliberately simple.** The design uses a single assistant with two tools and a short, fixed flow. A multi-agent design would cost more and add nothing.
 

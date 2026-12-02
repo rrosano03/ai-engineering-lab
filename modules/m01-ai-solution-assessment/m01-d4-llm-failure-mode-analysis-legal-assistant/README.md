@@ -4,7 +4,7 @@ A risk analysis of a proposed LLM assistant for first-pass contract review at a 
 
 | Project facts | |
 |---|---|
-| Course | Module 1, Discipline 4 — AI Solution Assessment |
+| Program | Module 1, Course 4 — AI Solution Assessment |
 | Scenario | Fictional scenario: the company group, counterparties, people, contracts and values are all invented (p. 1) |
 | Work type | Failure-mode and risk analysis |
 | How it was run | Not run. The model outputs in the cases are simulated: they were written from known LLM failure patterns and were not produced by a model (pp. 1, 3) |

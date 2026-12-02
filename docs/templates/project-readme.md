@@ -4,7 +4,7 @@
 
 | Project facts | |
 |---|---|
-| Course | Module N, Discipline K — <module title> |
+| Program | Module N, Course K — <module title> |
 | Scenario | Fictional scenario / Synthetic data / Client engagement (anonymized) |
 | Work type | <e.g. Prompt pipeline + evaluation, Design specification, Model selection analysis> |
 | How it was run | API / Agent session / Web interface / Not run — <models, dates> |

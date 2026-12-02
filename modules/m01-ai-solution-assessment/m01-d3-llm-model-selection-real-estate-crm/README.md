@@ -4,7 +4,7 @@ A weighted decision analysis for choosing the LLM that qualifies inbound leads i
 
 | Project facts | |
 |---|---|
-| Course | Module 1, Discipline 3 — AI Solution Assessment |
+| Program | Module 1, Course 3 — AI Solution Assessment |
 | Scenario | Fictional scenario (ImobFlow, an invented SaaS CRM for real-estate agencies; p. 1) |
 | Work type | Model selection analysis |
 | How it was run | Not run. Illustrative scenario, no models were run. Models are identified only by category: premium proprietary, mid-tier proprietary, self-hosted open-source (pp. 2–3) |
@@ -87,7 +87,7 @@ Sources: pp. 8–10. In the illustrative scenario, the combined setup reaches 95
 
 All of the arithmetic above was recomputed while preparing this portfolio. Every value matches the source after rounding, with one exception:
 
-> **Reviewer note (post-hoc).** Recomputing the "Quality first" scenario from the per-criterion scores gives 4.27 for Model B. The source reports 4.28 (p. 8). The 0.01 gap is a rounding effect and does not change the ranking. The other 11 sensitivity values match.
+> **Author's note (post-hoc).** Recomputing the "Quality first" scenario from the per-criterion scores gives 4.27 for Model B. The source reports 4.28 (p. 8). The 0.01 gap is a rounding effect and does not change the ranking. The other 11 sensitivity values match.
 
 ## How to reproduce
 
@@ -98,7 +98,7 @@ There is nothing to re-run: no model was called, and there is no code or dataset
 - All model metrics were constructed for illustration. They are not measurements of any model (p. 3).
 - The error-cost assumptions (1 in 5, 2%, R$ 1,500) and the R$ 99 price are fictional (pp. 8, 10).
 - The weights reflect a business judgment. The winner changes only when cost, latency and strategic factors get zero weight (p. 8).
-- The submission turns the 3-point gap in field accuracy (96% vs 93%) into about 900 more leads per month with a wrong field (p. 9). **Reviewer note (post-hoc):** this treats a per-field rate as a per-lead rate, so it is an approximation.
+- The submission turns the 3-point gap in field accuracy (96% vs 93%) into about 900 more leads per month with a wrong field (p. 9). **Author's note (post-hoc):** this treats a per-field rate as a per-lead rate, so it is an approximation.
 
 ## Not implemented
 

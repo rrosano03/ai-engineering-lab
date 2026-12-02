@@ -4,7 +4,7 @@ A controlled experiment that compares prompting techniques for generating sales 
 
 | Project facts | |
 |---|---|
-| Course | Module 2, Discipline 2 — Prompt Engineering and LLM Fundamentals |
+| Program | Module 2, Course 2 — Prompt Engineering and LLM Fundamentals |
 | Scenario | Synthetic data: a fictional electronics retail chain with 15 stores in 5 regions and 11,158 transactions in 2025 |
 | Work type | Prompt technique experiment with blind LLM-judge evaluation |
 | How it was run | Agent session: Claude Sonnet 5.5, November 2026 (original submission, p. 1, p. 16) |
@@ -76,7 +76,7 @@ The costs are **estimates**. `scripts/analisar_resultados.py` counts tokens with
 4. **Asking the model to show its reasoning was blocked** in 4 of 6 attempts, so chain-of-thought was measured only inside P3 (p. 9, p. 13–14).
 5. **No technique removed small numeric errors** (about 1 per response). The most common was a range that ignored November, such as the Notebook price (p. 11; `avaliacao/avaliacao_juiz.md`).
 
-**Reviewer note (post-hoc).** While preparing this portfolio, the numbers were checked twice. First, an independent recount with the Python standard library, starting from `avaliacao_juiz.json` and `mapa_anonimizacao.json`, matched the stored CSVs and the report. Second, the six submitted scripts were run unchanged on a copy (see [How to reproduce](#how-to-reproduce)), and every data file they regenerate, output-token counts included, is byte-identical to the submission. The report rounds the air-conditioner summer average to 239 units/month (p. 5), while the stored answer key has 238.3. This is a rounding difference and does not affect any score.
+**Author's note (post-hoc).** While preparing this portfolio, the numbers were checked twice. First, an independent recount with the Python standard library, starting from `avaliacao_juiz.json` and `mapa_anonimizacao.json`, matched the stored CSVs and the report. Second, the six submitted scripts were run unchanged on a copy (see [How to reproduce](#how-to-reproduce)), and every data file they regenerate, output-token counts included, is byte-identical to the submission. The report rounds the air-conditioner summer average to 239 units/month (p. 5), while the stored answer key has 238.3. This is a rounding difference and does not affect any score.
 
 ## How to reproduce
 
@@ -92,6 +92,8 @@ cd scripts && python analisar_resultados.py   # pandas, tiktoken, matplotlib -> 
 ```
 
 The scripts overwrite the stored files in place, so run them on a copy and diff the results. To recompute only the scores, consistency and cost from the stored judge output, run just `analisar_resultados.py`. Note that tiktoken downloads the `cl100k_base` file on first use.
+
+Since Dec 2026 (added after submission), [GitHub Actions](../../../.github/workflows/ci.yml) re-runs these commands on every push and compares the regenerated data files with the committed ones; the chart images are not compared, because their rendering depends on installed fonts.
 
 **Verified on 2 Dec 2026** in an isolated virtual environment (Python 3.12.13, macOS arm64, the versions in `requirements.txt`), on a copy of `artifacts/`. All six scripts ran without errors.
 - **Byte-identical to the submission:** the 11,158-row dataset (seed 42), the answer key, the LLM data pack, the four final prompts and every CSV in `avaliacao/`. That includes the scores, consistency, token counts and estimated costs.

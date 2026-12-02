@@ -4,7 +4,7 @@ A reusable prompt template that turns structured accounting data into a monthly 
 
 | Project facts | |
 |---|---|
-| Course | Module 2, Discipline 1 — Prompt Engineering and LLM Fundamentals |
+| Program | Module 2, Course 1 — Prompt Engineering and LLM Fundamentals |
 | Scenario | Fictional scenario: invented companies and hand-written financial data in R$ thousand |
 | Work type | Structured prompt template + manual comparison against an unstructured baseline |
 | How it was run | Claude, all runs in one session while the document was being written. Interface, model version and run dates are not recorded. Document dated 17 Nov 2026. |
@@ -53,7 +53,7 @@ The full template (about 800 words, pp. 5–8) uses one tagged block per part. O
 | `<papel>` | Relevance criteria, vocabulary, care with numbers |
 | `<instrucao>` | Ordered steps (validate → calculate → compare → pick the 3 largest operating deviations → write) and prohibitions |
 | `<contexto>` | Audience, unit, number format, explicit formulas, status thresholds (`{{tolerancia_pp}}`, `{{lc_min}}`, `{{end_max}}`) |
-| `<dados>` | 7 labelled input blocks in `conta;valor` format. Only the current income statement is mandatory |
+| `<dados>` | 7 labeled input blocks in `conta;valor` format. Only the current income statement is mandatory |
 | `<formato_saida>` | 8 fixed sections, with fixed rows in every table |
 | `<verificacao>` | Silent self-check before answering, not shown in the output |
 
@@ -84,7 +84,7 @@ Five test cases: T1 base case (run 3 times per prompt), T2 with T1 values change
 - The remaining variation was in free text and in one recommendation deadline: 60 days in run 1, 45 days in run 3 (p. 12).
 - Cost of the structure: the prompt grew from 1 line to about 800 words, and the report became about 4 times longer (p. 11).
 
-**Reviewer note (post-hoc).** The PDF appendix reproduces the three unstructured T1 outputs in full (pp. 23–25). Whitespace word counts are 150, 162 and 234, and population SD ÷ mean = **20.4%**, which matches the source. With the sample SD it would be 25.0%. The structured 0.6% cannot be recomputed: only run 1 is reproduced (841 words, consistent with "about 830"). All T1 income-statement lines and the six indicators in structured run 1 (p. 19) were recomputed from the T1 input (pp. 9–10) and match. One possible mismatch: unstructured run 1 (p. 23) reports gross margin 35.0% and net margin 5.8%, which both match the formulas. That suggests 2 correct indicators where the source reports 1. The answer key was not submitted, so the source value (5 of 18) is kept.
+**Author's note (post-hoc).** The PDF appendix reproduces the three unstructured T1 outputs in full (pp. 23–25). Whitespace word counts are 150, 162 and 234, and population SD ÷ mean = **20.4%**, which matches the source. With the sample SD it would be 25.0%. The structured 0.6% cannot be recomputed: only run 1 is reproduced (841 words, consistent with "about 830"). All T1 income-statement lines and the six indicators in structured run 1 (p. 19) were recomputed from the T1 input (pp. 9–10) and match. One possible mismatch: unstructured run 1 (p. 23) reports gross margin 35.0% and net margin 5.8%, which both match the formulas. That suggests 2 correct indicators where the source reports 1. The answer key was not submitted, so the source value (5 of 18) is kept.
 
 ## How to reproduce
 

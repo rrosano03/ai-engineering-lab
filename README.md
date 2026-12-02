@@ -1,18 +1,17 @@
 # AI Engineering Lab
+[![CI](https://github.com/rrosano03/ai-engineering-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rrosano03/ai-engineering-lab/actions/workflows/ci.yml)
 
-Projects from my postgraduate program in Applied AI Engineering (Coders University, 2026). The work covers LLM evaluation, prompt engineering, model selection, AI risk analysis and context engineering.
+Projects from my postgraduate program in Applied AI Engineering (Coders University, 2026), covering LLM evaluation, prompt engineering, model selection, AI risk analysis and context engineering. This repository is the index for all coursework projects. Larger projects have their own repositories, listed under [Featured projects](#featured-projects).
 
-This repository is the index for all coursework projects. Larger projects have their own repositories, listed under [Featured projects](#featured-projects).
-
-> **Academic work.** These are course projects, not production systems. Company names are fictional unless a project says otherwise. One project describes a real client engagement and is anonymized. Each project README states how its results were produced and what was not done.
+> **Academic context.** Course projects, not production systems. Company names are fictional unless stated, and one project is an anonymized real-client case. Each project README states how its results were produced and what was not done.
 
 ## Featured projects
 
-| Project | What it is | Stack |
-|---|---|---|
-| [llm-lead-qualification-system](https://github.com/rrosano03/llm-lead-qualification-system) | Three-stage prompt pipeline for B2B lead qualification (extract → classify → act). Scoring and routing run in code. Each stage has validation, a repair step and a rule-based fallback, and the pipeline was evaluated with chaos testing and a holdout set. | Python |
-| [fintech-ai-support-assistant](https://github.com/rrosano03/fintech-ai-support-assistant) | Command-line customer support assistant for a fictional fintech. It escalates critical cases deterministically before calling the model, masks sensitive data, and runs a structured self-check on every answer. Ships with mocked tests and an LLM-as-judge evaluation. | TypeScript |
-| [enterprise-ai-capability-assessment](https://github.com/rrosano03/enterprise-ai-capability-assessment) | AI capability assessment for a fictional e-commerce support team. It decides where AI fits and where it doesn't, compares four models on a small benchmark, maps risks to the NIST AI RMF and lays out a pilot plan. | Analysis |
+| Project | What it is | Key result | Stack |
+|---|---|---|---|
+| [llm-lead-qualification-system](https://github.com/rrosano03/llm-lead-qualification-system) | Three-stage prompt pipeline for B2B lead qualification (extract, classify, act), with scoring and routing in code and a rule-based fallback for each stage. | Correct leads 80.6% → 100% (12 cases × 3 runs); a 6-case holdout (4/6) revealed generalization limitations | Python |
+| [fintech-ai-support-assistant](https://github.com/rrosano03/fintech-ai-support-assistant) | Command-line support assistant for a fictional fintech that escalates critical cases in code before any model call and audits every answer with a second model call. | 16/16 offline tests; 39/42 runs passed an LLM-judge evaluation (14 cases × 3 runs) | TypeScript |
+| [enterprise-ai-capability-assessment](https://github.com/rrosano03/enterprise-ai-capability-assessment) | AI capability assessment for a fictional e-commerce support team: where AI fits and where it does not, a four-model test, a NIST AI RMF risk register and a pilot plan. | Hybrid design scored 4.20/5; estimated payback ≈ 6 months on stated assumptions | Analysis |
 
 ## Modules
 
@@ -44,7 +43,24 @@ A short **Project facts** block at the top of each README says how the work was 
 
 Original submissions (PDF reports) are not published here and are available on request.
 
+**Continuous integration (added after submission, Dec 2026).** GitHub Actions re-runs the M2D4 and M2D2 reproductions and a documentation link check on every push and pull request, offline, with no API key and no model calls. It only verifies: it never regenerates, edits or commits files. Chart images are excluded from the byte comparison because their rendering depends on installed fonts.
+
 *Portfolio preparation: this repository was organized, translated into English, documented and audited with AI assistance (Claude), under the author's direction and review. The original submissions and their results were not changed in that process, apart from the redactions each project lists.*
+
+## What I learned across projects
+
+- **Reported numbers should be recomputed from stored data before publishing.** Post-hoc checks found small mismatches in several projects, for example degraded-mode temperature accuracy reported as 8/12 but regenerated as 9/12 in the lead-qualification capstone, and 12 runs stated but 11 documented in the enterprise assessment.
+
+## Not implemented
+
+Each project README lists its own gaps. At portfolio level:
+
+- **No deployment.** None of the coursework systems was deployed or used with real customers. The one real-client case (M1D1) is an after-the-fact assessment of an assistant that, according to the client, runs in its operation. It includes no logs, metrics or code.
+- **Fintech assistant scope.** No RAG, no fine-tuning, no tool use or agent loop, and no persistence.
+- **Lead-qualification model runs.** The outputs came from isolated Claude Haiku instances in agent sessions, not from API calls, and sampling temperature was not controlled.
+- **Enterprise model test.** The four-model behavior test was run manually in consumer web interfaces with no API calls, and the model answers were not saved.
+- **Design-only projects.** The enterprise assessment, the M1D4 legal-assistant analysis and the M2D3 pipeline design are proposals. The systems, controls and pilots they describe were not built.
+- **Original submissions.** The PDF reports are not published.
 
 ## Author
 

@@ -11,6 +11,7 @@ Projects from my postgraduate program in Applied AI Engineering (Coders Universi
 |---|---|---|---|
 | [llm-lead-qualification-system](https://github.com/rrosano03/llm-lead-qualification-system) | Three-stage prompt pipeline for B2B lead qualification (extract, classify, act), with scoring and routing in code and a rule-based fallback for each stage. | Correct leads 80.6% → 100% (12 cases × 3 runs); a 6-case holdout (4/6) revealed generalization limitations | Python |
 | [fintech-ai-support-assistant](https://github.com/rrosano03/fintech-ai-support-assistant) | Command-line support assistant for a fictional fintech that escalates critical cases in code before any model call and audits every answer with a second model call. | 16/16 offline tests; 39/42 runs passed an LLM-judge evaluation (14 cases × 3 runs) | TypeScript |
+| [llm-context-management-engine](https://github.com/rrosano03/llm-context-management-engine) | Command-line chatbot with SQLite session persistence that compares four context strategies: full history, sliding window, token budget and incremental summarization. | 419 offline tests; in a small real-model evaluation (n=1, reduced window, full history not run) summarization kept 7–8/10 user facts vs 2/10 for a sliding window, largely by design, at 14–36% higher calculated cost | TypeScript |
 | [enterprise-ai-capability-assessment](https://github.com/rrosano03/enterprise-ai-capability-assessment) | AI capability assessment for a fictional e-commerce support team: where AI fits and where it does not, a four-model test, a NIST AI RMF risk register and a pilot plan. | Hybrid design scored 4.20/5; estimated payback ≈ 6 months on stated assumptions | Analysis |
 
 ## Modules
@@ -19,7 +20,7 @@ Projects from my postgraduate program in Applied AI Engineering (Coders Universi
 |---|---|---|
 | [M1](modules/m01-ai-solution-assessment/) | AI use-case assessment, model selection, failure-mode analysis | 3 + capstone |
 | [M2](modules/m02-prompt-engineering-and-llm-fundamentals/) | Prompt engineering and LLM fundamentals: structured prompts, prompting techniques, pipelines, evaluation | 4 + capstone |
-| [M3](modules/m03-context-engineering/) | Context engineering for AI applications | 1 |
+| [M3](modules/m03-context-engineering/) | Context engineering for AI applications | 2 |
 
 More modules will be added as the program goes on.
 
@@ -45,7 +46,7 @@ Original submissions (PDF reports) are not published here and are available on r
 
 **Continuous integration (added after submission, Dec 2026).** GitHub Actions re-runs the M2D4 and M2D2 reproductions and a documentation link check on every push and pull request, offline, with no API key and no model calls. It only verifies: it never regenerates, edits or commits files. Chart images are excluded from the byte comparison because their rendering depends on installed fonts.
 
-*Portfolio preparation: this repository was organized, translated into English, documented and audited with AI assistance (Claude), under the author's direction and review. The original submissions and their results were not changed in that process, apart from the redactions each project lists.*
+*Portfolio preparation: this repository was organized, translated into English, documented and audited with AI assistance (Claude), under the author's direction and review. The original submissions and their results were not changed in that process, apart from the redactions each project lists. The exception is [llm-context-management-engine](https://github.com/rrosano03/llm-context-management-engine): after submission, its code and reports were substantially changed (including replacing a circular memory result) and a real-model evaluation was added, with AI coding agents, as its README describes.*
 
 ## What I learned across projects
 
@@ -57,6 +58,7 @@ Each project README lists its own gaps. At portfolio level:
 
 - **No deployment.** None of the coursework systems was deployed or used with real customers. The one real-client case (M1D1) is an after-the-fact assessment of an assistant that, according to the client, runs in its operation. It includes no logs, metrics or code.
 - **Fintech assistant scope.** No RAG, no fine-tuning, no tool use or agent loop, and no persistence.
+- **Context-management engine scope.** No embeddings or cross-session long-term memory, no exact tokenizer and no authentication. Its real-model evaluation is a single run per combination with no human reviewer.
 - **Lead-qualification model runs.** The outputs came from isolated Claude Haiku instances in agent sessions, not from API calls, and sampling temperature was not controlled.
 - **Enterprise model test.** The four-model behavior test was run manually in consumer web interfaces with no API calls, and the model answers were not saved.
 - **Design-only projects.** The enterprise assessment, the M1D4 legal-assistant analysis and the M2D3 pipeline design are proposals. The systems, controls and pilots they describe were not built.
